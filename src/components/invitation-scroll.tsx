@@ -67,6 +67,8 @@ function fadeUp(reduce: boolean) {
   };
 }
 
+const RSVP_FIELD_COUNT = 15;
+
 function rsvpField(reduce: boolean, order: number) {
   return {
     initial: reduce ? false : { opacity: 0, y: 18 },
@@ -74,7 +76,11 @@ function rsvpField(reduce: boolean, order: number) {
     viewport: { once: true, amount: 0.2 },
     transition: reduce
       ? { duration: 0 }
-      : { duration: 0.55, delay: order * 0.06, ease: "easeOut" as const },
+      : {
+          duration: 0.55,
+          delay: (RSVP_FIELD_COUNT - 1 - order) * 0.06,
+          ease: "easeOut" as const,
+        },
   } as const;
 }
 
@@ -527,7 +533,6 @@ export function InvitationScroll({
           />
           <SectionFeathers />
           <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full flex-col px-4 pb-10 pt-[max(5.5rem,12%)]">
-            <div className="bg-[#FFFDF7]/85 backdrop-blur-md rounded-3xl border border-[#D4AF37]/40 shadow-lg p-6">
             <motion.p
               {...rsvpField(reduce, 0)}
               className={`rsvp-deadline-pill mx-auto mb-3 text-[0.68rem] leading-relaxed text-[#8a6230] ${script}`}
@@ -568,7 +573,7 @@ export function InvitationScroll({
                 >
                   {text.fullName}
                   <input
-                    className="gold-field mt-1 !py-2"
+                    className="gold-field mt-1 !bg-white/75 !py-2"
                     name="name"
                     required
                     autoComplete="name"
@@ -580,7 +585,7 @@ export function InvitationScroll({
                 >
                   {text.phone}
                   <input
-                    className="gold-field mt-1 !py-2"
+                    className="gold-field mt-1 !bg-white/75 !py-2"
                     name="phone"
                     placeholder={text.phoneHint}
                     autoComplete="tel"
@@ -592,7 +597,7 @@ export function InvitationScroll({
                 >
                   {text.email}
                   <input
-                    className="gold-field mt-1 !py-2"
+                    className="gold-field mt-1 !bg-white/75 !py-2"
                     type="email"
                     name="email"
                     inputMode="email"
@@ -604,17 +609,17 @@ export function InvitationScroll({
                   {...rsvpField(reduce, 6)}
                   className="grid grid-cols-2 gap-2"
                 >
-                  <label className={`gold-choice items-start text-[0.68rem] leading-snug ${script}`}>
+                  <label className={`gold-choice items-start !bg-white/75 text-[0.68rem] leading-snug ${script}`}>
                     <input type="radio" name="side" value="groom" required />
                     {text.groomSide}
                   </label>
-                  <label className={`gold-choice items-start text-[0.68rem] leading-snug ${script}`}>
+                  <label className={`gold-choice items-start !bg-white/75 text-[0.68rem] leading-snug ${script}`}>
                     <input type="radio" name="side" value="bride" />
                     {text.brideSide}
                   </label>
                 </motion.div>
                 <motion.div {...rsvpField(reduce, 7)} className="grid gap-2">
-                  <label className={`gold-choice text-[0.72rem] ${script}`}>
+                  <label className={`gold-choice !bg-white/75 text-[0.72rem] ${script}`}>
                     <input
                       type="radio"
                       name="attendance"
@@ -623,7 +628,7 @@ export function InvitationScroll({
                     />
                     {text.attend}
                   </label>
-                  <label className={`gold-choice text-[0.72rem] ${script}`}>
+                  <label className={`gold-choice !bg-white/75 text-[0.72rem] ${script}`}>
                     <input type="radio" name="attendance" value="decline" />
                     {text.decline}
                   </label>
@@ -634,7 +639,7 @@ export function InvitationScroll({
                 >
                   {text.accompanying}
                   <textarea
-                    className="gold-field mt-1 min-h-[3.4rem] resize-y !py-2"
+                    className="gold-field mt-1 min-h-[3.4rem] resize-y !bg-white/75 !py-2"
                     name="accompanying"
                     placeholder={text.accompanyingHint}
                   />
@@ -646,7 +651,7 @@ export function InvitationScroll({
                   <legend className={`col-span-2 mb-1 text-xs ${script}`}>
                     {text.children}
                   </legend>
-                  <label className={`gold-choice text-[0.72rem] ${script}`}>
+                  <label className={`gold-choice !bg-white/75 text-[0.72rem] ${script}`}>
                     <input
                       type="radio"
                       name="hasChildren"
@@ -656,7 +661,7 @@ export function InvitationScroll({
                     />
                     {text.childrenNo}
                   </label>
-                  <label className={`gold-choice text-[0.72rem] ${script}`}>
+                  <label className={`gold-choice !bg-white/75 text-[0.72rem] ${script}`}>
                     <input
                       type="radio"
                       name="hasChildren"
@@ -673,7 +678,7 @@ export function InvitationScroll({
                 >
                   {text.guestCount}
                   <input
-                    className="gold-field mt-1 tabular-nums !py-2"
+                    className="gold-field mt-1 tabular-nums !bg-white/75 !py-2"
                     name="guests"
                     inputMode="numeric"
                     defaultValue="1"
@@ -685,7 +690,7 @@ export function InvitationScroll({
                 >
                   {text.diet}
                   <input
-                    className="gold-field mt-1 !py-2"
+                    className="gold-field mt-1 !bg-white/75 !py-2"
                     name="diet"
                     placeholder={text.dietHint}
                   />
@@ -696,7 +701,7 @@ export function InvitationScroll({
                 >
                   {text.wishes}
                   <textarea
-                    className="gold-field mt-1 min-h-[4.2rem] resize-y !py-2"
+                    className="gold-field mt-1 min-h-[4.2rem] resize-y !bg-white/75 !py-2"
                     name="wishes"
                   />
                 </motion.label>
@@ -716,7 +721,6 @@ export function InvitationScroll({
             >
               {text.arrivalNote}
             </motion.p>
-            </div>
           </div>
           </motion.div>
         </section>
