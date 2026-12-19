@@ -67,6 +67,17 @@ function fadeUp(reduce: boolean) {
   };
 }
 
+function rsvpField(reduce: boolean, order: number) {
+  return {
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: reduce
+      ? { duration: 0 }
+      : { duration: 0.55, delay: order * 0.06, ease: "easeOut" as const },
+  } as const;
+}
+
 function venueLine(reduce: boolean, order = 0) {
   return {
     hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: VENUE_REVEAL_Y },
@@ -175,8 +186,7 @@ export function InvitationScroll({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isDuplicate, setIsDuplicate] = useState(false);
   const [deadlineClosed, setDeadlineClosed] = useState(false);
-  const [attendance, setAttendance] = useState<"yes" | "no">("yes");
-  const [side, setSide] = useState<"groom" | "bride">("groom");
+  const [hasChildren, setHasChildren] = useState(false);
   const formalLines = text.formal.split("\n");
 
   useEffect(() => {
@@ -202,10 +212,13 @@ export function InvitationScroll({
     const payload = {
       name,
       phone: String(data.get("phone") ?? "").trim(),
-      attendance,
-      side,
-      adults: String(data.get("adults") ?? "1"),
-      children: String(data.get("children") ?? "0"),
+      email: String(data.get("email") ?? "").trim(),
+      side: String(data.get("side") ?? ""),
+      attendance: String(data.get("attendance") ?? ""),
+      accompanying: String(data.get("accompanying") ?? "").trim(),
+      hasChildren: hasChildren ? "yes" : "no",
+      guests: String(data.get("guests") ?? "1").trim() || "1",
+      diet: String(data.get("diet") ?? "").trim(),
       wishes: String(data.get("wishes") ?? "").trim(),
       at: new Date().toISOString(),
     };
@@ -480,40 +493,63 @@ export function InvitationScroll({
 
         <section
           id="rsvp"
-          className="relative mx-auto min-h-[100dvh] w-full overflow-hidden"
+          className="relative mx-auto min-h-[100dvh] w-full overflow-x-clip"
         >
+          <motion.div
+            className="relative min-h-[100dvh] w-full bg-[#f6e7c8]"
+            initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={
+              reduce ? { duration: 0 } : { duration: 0.8, ease: "easeOut" }
+            }
+          >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={weddingConfig.assets.rsvp}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[100dvh] w-full object-cover object-top"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={weddingConfig.assets.rsvp}
+            alt=""
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[min(72dvh,720px)] w-full object-cover object-bottom"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 top-[62dvh] h-[28dvh] bg-gradient-to-b from-transparent via-[#f6e7c8]/88 to-[#f6e7c8]"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-[48dvh] h-[22dvh] bg-gradient-to-t from-transparent via-[#f6e7c8]/80 to-[#f6e7c8]"
+            aria-hidden
           />
           <SectionFeathers />
-          <motion.div
-            className="relative z-10 mx-auto flex min-h-[100dvh] w-full flex-col justify-center px-[10%] pb-[8%] pt-[max(4.75rem,11%)]"
-            initial={reduce ? false : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.12 }}
-            variants={staggerParent(reduce)}
-          >
+          <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full flex-col px-[13%] pb-[9.5rem] pt-[max(7.35rem,17%)]">
+            <motion.p
+              {...rsvpField(reduce, 0)}
+              className={`rsvp-deadline-pill mx-auto mb-3 text-[0.68rem] leading-relaxed text-[#8a6230] ${script}`}
+            >
+              {text.rsvpDeadline}
+            </motion.p>
             <motion.h2
-              variants={fadeUp(reduce)}
-              className={`mb-1.5 text-center text-lg text-[#7C5828] ${script}`}
+              {...rsvpField(reduce, 1)}
+              className={`mb-1 text-center text-[1.05rem] leading-relaxed text-[#7C5828] ${script}`}
             >
               {text.rsvpTitle}
             </motion.h2>
             <motion.p
-              variants={fadeUp(reduce)}
-              className={`mb-2 text-center text-[0.7rem] leading-relaxed text-[#8a6230] ${script}`}
+              {...rsvpField(reduce, 2)}
+              className={`mb-3 text-center text-[0.78rem] leading-relaxed text-[#8a6230] ${script}`}
             >
               {text.rsvpLead}
             </motion.p>
 
             {isSubmitted || isDuplicate || deadlineClosed ? (
               <motion.p
-                initial={reduce ? false : { opacity: 0, y: 24 }}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduce ? 0 : REVEAL_DURATION, ease: inkEase }}
+                transition={{ duration: reduce ? 0 : 0.55, ease: "easeOut" }}
                 className={`rounded-xl border border-[#c4a15a]/50 bg-[#fffaf0]/88 p-5 text-center leading-relaxed ${script}`}
               >
                 {deadlineClosed && !isSubmitted && !isDuplicate
@@ -523,109 +559,162 @@ export function InvitationScroll({
                     : text.thanks}
               </motion.p>
             ) : (
-              <motion.form
-                variants={staggerParent(reduce)}
-                className="space-y-2"
-                onSubmit={onReply}
-              >
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+              <form className="space-y-2.5" onSubmit={onReply}>
+                <motion.label
+                  {...rsvpField(reduce, 3)}
+                  className={`block text-xs ${script}`}
+                >
                   {text.fullName}
                   <input
-                    className="gold-field mt-1 !py-1.5"
+                    className="gold-field mt-1 !py-2"
                     name="name"
                     required
                     autoComplete="name"
                   />
                 </motion.label>
+                <motion.label
+                  {...rsvpField(reduce, 4)}
+                  className={`block text-xs ${script}`}
+                >
+                  {text.phone}
+                  <input
+                    className="gold-field mt-1 !py-2"
+                    name="phone"
+                    placeholder={text.phoneHint}
+                    autoComplete="tel"
+                  />
+                </motion.label>
+                <motion.label
+                  {...rsvpField(reduce, 5)}
+                  className={`block text-xs ${script}`}
+                >
+                  {text.email}
+                  <input
+                    className="gold-field mt-1 !py-2"
+                    type="email"
+                    name="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder={text.emailHint}
+                  />
+                </motion.label>
                 <motion.div
-                  variants={fadeUp(reduce)}
+                  {...rsvpField(reduce, 6)}
                   className="grid grid-cols-2 gap-2"
                 >
-                  <label className={`gold-choice text-[0.68rem] ${script}`}>
-                    <input
-                      type="radio"
-                      name="attendance"
-                      checked={attendance === "yes"}
-                      onChange={() => setAttendance("yes")}
-                    />
-                    {text.attend}
-                  </label>
-                  <label className={`gold-choice text-[0.68rem] ${script}`}>
-                    <input
-                      type="radio"
-                      name="attendance"
-                      checked={attendance === "no"}
-                      onChange={() => setAttendance("no")}
-                    />
-                    {text.decline}
-                  </label>
-                </motion.div>
-                <motion.div
-                  variants={fadeUp(reduce)}
-                  className="grid grid-cols-2 gap-2"
-                >
-                  <label className={`gold-choice items-start text-[0.62rem] leading-snug ${script}`}>
-                    <input
-                      type="radio"
-                      name="side"
-                      checked={side === "groom"}
-                      onChange={() => setSide("groom")}
-                    />
+                  <label className={`gold-choice items-start text-[0.68rem] leading-snug ${script}`}>
+                    <input type="radio" name="side" value="groom" required />
                     {text.groomSide}
                   </label>
-                  <label className={`gold-choice items-start text-[0.62rem] leading-snug ${script}`}>
-                    <input
-                      type="radio"
-                      name="side"
-                      checked={side === "bride"}
-                      onChange={() => setSide("bride")}
-                    />
+                  <label className={`gold-choice items-start text-[0.68rem] leading-snug ${script}`}>
+                    <input type="radio" name="side" value="bride" />
                     {text.brideSide}
                   </label>
                 </motion.div>
-                <motion.div
-                  variants={fadeUp(reduce)}
-                  className="grid grid-cols-2 gap-2"
-                >
-                  <label className={`block text-xs ${script}`}>
-                    {text.adults}
-                    <select className="gold-field mt-1 !py-1.5" name="adults" defaultValue="1">
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="3">3</option>
-                      <option value="4+">4+</option>
-                    </select>
+                <motion.div {...rsvpField(reduce, 7)} className="grid gap-2">
+                  <label className={`gold-choice text-[0.72rem] ${script}`}>
+                    <input
+                      type="radio"
+                      name="attendance"
+                      value="accept"
+                      required
+                    />
+                    {text.attend}
                   </label>
-                  <label className={`block text-xs ${script}`}>
-                    {text.children}
-                    <select className="gold-field mt-1 !py-1.5" name="children" defaultValue="0">
-                      <option value="0">0</option>
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="3+">3+</option>
-                    </select>
+                  <label className={`gold-choice text-[0.72rem] ${script}`}>
+                    <input type="radio" name="attendance" value="decline" />
+                    {text.decline}
                   </label>
                 </motion.div>
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
-                  {text.phone}
-                  <input className="gold-field mt-1 !py-1.5" name="phone" />
+                <motion.label
+                  {...rsvpField(reduce, 8)}
+                  className={`block text-xs ${script}`}
+                >
+                  {text.accompanying}
+                  <textarea
+                    className="gold-field mt-1 min-h-[3.4rem] resize-y !py-2"
+                    name="accompanying"
+                    placeholder={text.accompanyingHint}
+                  />
                 </motion.label>
-                <motion.label variants={fadeUp(reduce)} className={`block text-xs ${script}`}>
+                <motion.fieldset
+                  {...rsvpField(reduce, 9)}
+                  className="grid grid-cols-2 gap-2"
+                >
+                  <legend className={`col-span-2 mb-1 text-xs ${script}`}>
+                    {text.children}
+                  </legend>
+                  <label className={`gold-choice text-[0.72rem] ${script}`}>
+                    <input
+                      type="radio"
+                      name="hasChildren"
+                      value="no"
+                      checked={!hasChildren}
+                      onChange={() => setHasChildren(false)}
+                    />
+                    {text.childrenNo}
+                  </label>
+                  <label className={`gold-choice text-[0.72rem] ${script}`}>
+                    <input
+                      type="radio"
+                      name="hasChildren"
+                      value="yes"
+                      checked={hasChildren}
+                      onChange={() => setHasChildren(true)}
+                    />
+                    {text.childrenYes}
+                  </label>
+                </motion.fieldset>
+                <motion.label
+                  {...rsvpField(reduce, 10)}
+                  className={`block text-xs ${script}`}
+                >
+                  {text.guestCount}
+                  <input
+                    className="gold-field mt-1 tabular-nums !py-2"
+                    name="guests"
+                    inputMode="numeric"
+                    defaultValue="1"
+                  />
+                </motion.label>
+                <motion.label
+                  {...rsvpField(reduce, 11)}
+                  className={`block text-xs ${script}`}
+                >
+                  {text.diet}
+                  <input
+                    className="gold-field mt-1 !py-2"
+                    name="diet"
+                    placeholder={text.dietHint}
+                  />
+                </motion.label>
+                <motion.label
+                  {...rsvpField(reduce, 12)}
+                  className={`block text-xs ${script}`}
+                >
                   {text.wishes}
                   <textarea
-                    className="gold-field mt-1 min-h-[3.1rem] resize-none !py-1.5"
+                    className="gold-field mt-1 min-h-[4.2rem] resize-y !py-2"
                     name="wishes"
                   />
                 </motion.label>
                 <motion.button
-                  variants={fadeUp(reduce)}
+                  {...rsvpField(reduce, 13)}
                   type="submit"
+                  whileTap={reduce ? undefined : { scale: 0.98 }}
                   className={`sunflower-button w-full text-sm ${script}`}
                 >
                   {text.send}
                 </motion.button>
-              </motion.form>
+              </form>
             )}
+            <motion.p
+              {...rsvpField(reduce, 14)}
+              className={`mt-5 text-center text-[0.72rem] leading-relaxed text-[#7C5828] ${script}`}
+            >
+              {text.arrivalNote}
+            </motion.p>
+          </div>
           </motion.div>
         </section>
       </motion.div>

@@ -56,6 +56,11 @@ body {
   outline: none;
 }
 
+.gold-field::placeholder {
+  color: rgba(106, 74, 34, 0.48);
+  font-size: 0.72rem;
+}
+
 .gold-field:focus {
   border-color: #c4a15a;
   box-shadow: 0 0 0 3px rgba(196, 161, 90, 0.22);
@@ -81,10 +86,42 @@ body {
 .sunflower-button {
   border-radius: 999px;
   background: linear-gradient(180deg, #e8c56a, #c4a15a 55%, #8a6230);
-  padding: 0.7rem 1.2rem;
+  padding: 0.78rem 1.2rem;
   color: #fffaf0;
   letter-spacing: 0.08em;
   box-shadow: 0 10px 22px rgba(124, 88, 40, 0.22);
+  transition:
+    transform 180ms ease,
+    filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.sunflower-button:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 12px 26px rgba(124, 88, 40, 0.28);
+}
+
+.sunflower-button:active {
+  transform: scale(0.985);
+}
+
+.rsvp-deadline-pill {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 161, 90, 0.55);
+  background: rgba(255, 250, 240, 0.9);
+  padding: 0.4rem 0.85rem;
+  text-align: center;
+}
+
+#rsvp fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
 }
 
 .lang-pill {
