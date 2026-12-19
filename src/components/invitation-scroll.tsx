@@ -506,13 +506,13 @@ export function InvitationScroll({
           >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={weddingConfig.assets.rsvp}
+            src={weddingConfig.assets.invitation}
             alt=""
             className="pointer-events-none absolute inset-x-0 top-0 h-[100dvh] w-full object-cover object-top"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={weddingConfig.assets.rsvp}
+            src={weddingConfig.assets.invitation}
             alt=""
             className="pointer-events-none absolute inset-x-0 bottom-0 h-[min(72dvh,720px)] w-full object-cover object-bottom"
           />
