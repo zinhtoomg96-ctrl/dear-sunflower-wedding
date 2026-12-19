@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6e7c8;
+  --foreground: #7c5828;
+  --sunflower-cream: #f6e7c8;
+  --sunflower-gold: #7c5828;
+  --sunflower-ink: #6a4a22;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-garamond-family), "Times New Roman", serif;
+  --font-serif: var(--font-garamond-family), "Times New Roman", serif;
+  --font-cinzel: var(--font-cinzel-family), "Times New Roman", serif;
+  --font-script: var(--font-script-family), "Apple Chancery", cursive;
+  --font-padauk: var(--font-noto-myanmar-family), var(--font-padauk-family),
+    "Noto Sans Myanmar", "Padauk", sans-serif;
+  --font-mincho: var(--font-mincho-family), "Hiragino Mincho ProN", serif;
+}
+
+html,
+body {
+  background: #f6e7c8;
+  color: var(--foreground);
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script-family), "Apple Chancery", cursive;
+}
+
+.font-padauk {
+  font-family: var(--font-padauk-family), var(--font-noto-myanmar-family),
+    "Noto Sans Myanmar", "Padauk", sans-serif;
+  line-height: 1.85;
+}
+
+.font-mincho {
+  font-family: var(--font-mincho-family), "Hiragino Mincho ProN", serif;
+  line-height: 1.7;
+}
+
+.invite-card {
+  background: transparent;
+}
+
+.gold-field {
+  width: 100%;
+  border: 1px solid rgba(124, 88, 40, 0.35);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 244, 0.88);
+  padding: 0.7rem 0.85rem;
+  color: #6a4a22;
+  outline: none;
+}
+
+.gold-field:focus {
+  border-color: #c4a15a;
+  box-shadow: 0 0 0 3px rgba(196, 161, 90, 0.22);
+}
+
+.gold-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(124, 88, 40, 0.28);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 244, 0.88);
+  padding: 0.5rem 0.6rem;
+  color: #6a4a22;
+  cursor: pointer;
+}
+
+.gold-choice:has(input:checked) {
+  border-color: #c4a15a;
+  background: rgba(255, 248, 230, 0.96);
+}
+
+.sunflower-button {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e8c56a, #c4a15a 55%, #8a6230);
+  padding: 0.7rem 1.2rem;
+  color: #fffaf0;
+  letter-spacing: 0.08em;
+  box-shadow: 0 10px 22px rgba(124, 88, 40, 0.22);
+}
+
+.lang-pill {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 88, 40, 0.28);
+  background: rgba(255, 250, 240, 0.82);
+}
+
+.lang-pill button {
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  color: #7c5828;
+}
+
+.lang-pill button[aria-pressed="true"] {
+  background: rgba(232, 197, 106, 0.45);
+  font-weight: 600;
+}
+
+.envelope-video::-webkit-media-controls,
+.envelope-video::-webkit-media-controls-start-playback-button,
+.envelope-video::-webkit-media-controls-panel {
+  display: none !important;
+  opacity: 0;
+}
+
+.mute-button {
+  display: grid;
+  height: 2.5rem;
+  width: 2.5rem;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 161, 90, 0.9);
+  background: rgba(255, 250, 240, 0.92);
+  color: #7c5828;
+  box-shadow: 0 10px 24px rgba(124, 88, 40, 0.12);
+}
+
+.timeline {
+  display: grid;
+  gap: 1.15rem;
+  border-left: 1px solid rgba(196, 161, 90, 0.78);
+  padding-left: 1.1rem;
+}
+
+.timeline li {
+  position: relative;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.38rem;
+  left: calc(-1.1rem - 4px);
+  height: 8px;
+  width: 8px;
+  border-radius: 999px;
+  background: #c4a15a;
+  box-shadow: 0 0 0 4px #f6e7c8;
+}
+
+.countdown-figure {
+  margin: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.section-feather {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  z-index: 20;
+  height: 5.25rem;
+}
+
+.section-feather-top {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    #f6e7c8 0%,
+    rgba(246, 231, 200, 0.72) 42%,
+    rgba(246, 231, 200, 0) 100%
+  );
+}
+
+.section-feather-bottom {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    #f6e7c8 0%,
+    rgba(246, 231, 200, 0.72) 42%,
+    rgba(246, 231, 200, 0) 100%
+  );
+}

@@ -1,0 +1,141 @@
+import {
+  FORMAL_EN,
+  FORMAL_MY,
+  weddingConfig,
+} from "@/config/weddingConfig";
+
+export type Language = "en" | "my" | "ja";
+
+const VENUE = weddingConfig.venue.name;
+
+export const copy = {
+  my: {
+    formalTitle: "မင်္ဂလာဖိတ်ကြားလွှာ",
+    formal: FORMAL_MY,
+    venueTitle: "အချိန်နှင့် နေရာ",
+    dateLine: weddingConfig.event.dateLine.my,
+    schedule: `ဧည့်ခံပွဲ ၁၇:၃၀ • ${VENUE}`,
+    beats: [
+      { time: "၁၇:၃၀", title: "ဧည့်ခံပွဲ", detail: "ဧည့်သည်များကို ကြိုဆိုပါသည်" },
+      { time: "၁၈:၀၀ - ၂၁:၀၀", title: "မင်္ဂလာပွဲ", detail: VENUE },
+    ],
+    addressLabel: "လိပ်စာ",
+    venueName: VENUE,
+    addressJa: weddingConfig.venue.addressJa,
+    addressEn: weddingConfig.venue.addressEn,
+    station:
+      "Omotesando (Ginza / Hanzomon / Chiyoda) — Exit A4 မှ လမ်းလျှောက် ၄ မိနစ်ခန့်",
+    maps: "မြေပုံတွင် ကြည့်ရန်",
+    openInvite: "ဖိတ်ကြားလွှာကို ဖွင့်ပါ ⌄",
+    countdownTitle: "မင်္ဂလာနေ့သို့ ရေတွက်ခြင်း",
+    rsvpTitle: "တက်ရောက်မှု အကြောင်းပြန်ရန်",
+    rsvpLead: weddingConfig.event.rsvpDeadlineCopy.my,
+    fullName: "အမည်",
+    phone: "ဖုန်း / ဆက်သွယ်ရန်",
+    attend: "တက်ရောက်ပါမည်",
+    decline: "မတက်ရောက်နိုင်ပါ",
+    groomSide: "သတို့သားဘက် - Groom's Side",
+    brideSide: "သတို့သမီးဘက် - Bride's Side",
+    adults: "လူကြီးဦးရေ",
+    children: "ကလေးဦးရေ",
+    wishes: "ဆုတောင်းစကား",
+    send: "ပေးပို့မည်",
+    thanks: "အကြောင်းပြန်ပေးသည့်အတွက် အထူးကျေးဇူးတင်ရှိပါသည်။",
+    duplicate: "ဤအမည်ဖြင့် စာရင်းသွင်းပြီး ဖြစ်ပါသည်။",
+    closed:
+      "RSVP သတ်မှတ်ရက် ကျော်သွားပါပြီ။ တက်ရောက်မည်ဆိုပါက သတို့သား/သတို့သမီးအား တိုက်ရိုက် အကြောင်းကြားပေးပါရန်။",
+    mute: "တေးကို ပိတ်ရန်",
+    unmute: "တေးကို ဖွင့်ရန်",
+  },
+  en: {
+    formalTitle: "Wedding Invitation",
+    formal: FORMAL_EN,
+    venueTitle: "Time & Venue",
+    dateLine: weddingConfig.event.dateLine.en,
+    schedule: `Reception 17:30 • ${VENUE}`,
+    beats: [
+      { time: "17:30", title: "Reception", detail: "Guests are welcomed" },
+      { time: "18:00 - 21:00", title: "Wedding Celebration", detail: VENUE },
+    ],
+    addressLabel: "Address",
+    venueName: VENUE,
+    addressJa: weddingConfig.venue.addressJa,
+    addressEn: weddingConfig.venue.addressEn,
+    station:
+      "Omotesando (Ginza / Hanzomon / Chiyoda) — Exit A4, about 4 minutes on foot",
+    maps: "Open in Google Maps",
+    openInvite: "Open the invitation ⌄",
+    countdownTitle: "Countdown to Our Big Day",
+    rsvpTitle: "RSVP & Wishes",
+    rsvpLead: weddingConfig.event.rsvpDeadlineCopy.en,
+    fullName: "Guest Full Name",
+    phone: "Phone / Contact",
+    attend: "Joyfully accepts",
+    decline: "Regretfully declines",
+    groomSide: "Groom's Side",
+    brideSide: "Bride's Side",
+    adults: "Number of Adults",
+    children: "Number of Children",
+    wishes: "Blessing Message",
+    send: "Send reply",
+    thanks: "Thank you for taking the time to RSVP.",
+    duplicate: "Your RSVP has already been recorded.",
+    closed:
+      "The RSVP deadline has passed. If you wish to attend, please contact the couple directly.",
+    mute: "Mute music",
+    unmute: "Unmute music",
+  },
+  ja: {
+    formalTitle: "結婚式のご案内",
+    formal: `謹啓
+
+皆様におかれましては
+ますますご清祥のことと
+お慶び申し上げます
+
+このたび 私たちは
+結婚することになりました
+つきましては 日頃お世話になっております皆様に
+感謝を込めて ささやかな小宴を
+催したく存じます
+
+ご多用中 誠に恐縮ではございますが
+ぜひご出席をいただきたく
+ご案内申し上げます
+
+謹白`,
+    venueTitle: "日時・会場",
+    dateLine: weddingConfig.event.dateLine.ja,
+    schedule: `披露宴 17:30 • ${VENUE}`,
+    beats: [
+      { time: "17:30", title: "披露宴", detail: "ご来賓をお迎えします" },
+      { time: "18:00 - 21:00", title: "ご婚礼", detail: VENUE },
+    ],
+    addressLabel: "住所",
+    venueName: VENUE,
+    addressJa: weddingConfig.venue.addressJa,
+    addressEn: weddingConfig.venue.addressEn,
+    station: "表参道（銀座線・半蔵門線・千代田線）A4出口より徒歩約4分",
+    maps: "Googleマップで開く",
+    openInvite: "招待状を開く ⌄",
+    countdownTitle: "結婚式までのカウントダウン",
+    rsvpTitle: "ご出欠とお祝いのメッセージ",
+    rsvpLead: weddingConfig.event.rsvpDeadlineCopy.ja,
+    fullName: "お名前",
+    phone: "電話 / ご連絡先",
+    attend: "ご出席",
+    decline: "ご欠席",
+    groomSide: "新郎側 - Groom's Side",
+    brideSide: "新婦側 - Bride's Side",
+    adults: "大人の人数",
+    children: "お子様の人数",
+    wishes: "お祝いのメッセージ",
+    send: "送信する",
+    thanks: "ご返信いただき誠にありがとうございます。",
+    duplicate: "すでにご回答が登録されております。",
+    closed:
+      "ご出欠回答の受付期限を過ぎております。ご出席をご希望の場合は新郎新婦へ直接ご連絡ください。",
+    mute: "音楽を消す",
+    unmute: "音楽を流す",
+  },
+} as const;
