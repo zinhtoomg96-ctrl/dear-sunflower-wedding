@@ -473,19 +473,34 @@ export function InvitationScroll({
           <SectionFeathers />
           <div ref={countdown.ref} className="relative z-10 h-[100dvh] w-full">
             {COUNTDOWN_FRAMES.map((_, index) => (
-              <p
+              <div
                 key={index}
-                className="countdown-figure font-display text-[#7C5828]"
                 style={{
                   position: "absolute",
                   top: countdown.points[index]?.top ?? "52.8%",
                   left: countdown.points[index]?.left ?? "50%",
                   transform: "translate(-50%, -50%)",
-                  ...COUNTDOWN_TYPE,
                 }}
               >
-                {parts ? String(parts[index]).padStart(2, "0") : "00"}
-              </p>
+                <motion.p
+                  className="countdown-figure font-display text-[#7C5828]"
+                  style={COUNTDOWN_TYPE}
+                  initial={reduce ? false : { opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.45 }}
+                  transition={
+                    reduce
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.85,
+                          delay: index * 0.1,
+                          ease: [0.22, 1, 0.36, 1],
+                        }
+                  }
+                >
+                  {parts ? String(parts[index]).padStart(2, "0") : "00"}
+                </motion.p>
+              </div>
             ))}
           </div>
           </motion.div>
@@ -506,26 +521,13 @@ export function InvitationScroll({
           >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={weddingConfig.assets.invitation}
+            src={weddingConfig.assets.hero}
             alt=""
-            className="pointer-events-none absolute inset-x-0 top-0 h-[100dvh] w-full object-cover object-top"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={weddingConfig.assets.invitation}
-            alt=""
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[min(72dvh,720px)] w-full object-cover object-bottom"
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 top-[62dvh] h-[28dvh] bg-gradient-to-b from-transparent via-[#f6e7c8]/88 to-[#f6e7c8]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-[48dvh] h-[22dvh] bg-gradient-to-t from-transparent via-[#f6e7c8]/80 to-[#f6e7c8]"
-            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
           />
           <SectionFeathers />
-          <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full flex-col px-[13%] pb-[9.5rem] pt-[max(7.35rem,17%)]">
+          <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full flex-col px-4 pb-10 pt-[max(5.5rem,12%)]">
+            <div className="bg-[#FFFDF7]/85 backdrop-blur-md rounded-3xl border border-[#D4AF37]/40 shadow-lg p-6">
             <motion.p
               {...rsvpField(reduce, 0)}
               className={`rsvp-deadline-pill mx-auto mb-3 text-[0.68rem] leading-relaxed text-[#8a6230] ${script}`}
@@ -714,6 +716,7 @@ export function InvitationScroll({
             >
               {text.arrivalNote}
             </motion.p>
+            </div>
           </div>
           </motion.div>
         </section>
